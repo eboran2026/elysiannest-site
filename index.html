@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysian Nest | Sustainable Luxury Home Décor</title>
+    <style>
+        /* --- General Settings --- */
+        :root {
+            --primary-green: #6B7F60; /* Sage Green from presentation */
+            --soft-beige: #F5F5F0;     /* Organic linen tone */
+            --dark-text: #2C2C2C;
+            --light-text: #666666;
+            --accent-gold: #C5A065;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #fff;
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            font-weight: normal;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: #fff;
+            padding: 15px 35px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #55664d;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 30px 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.stockcake.com/public/5/3/a/53a5c0c5-39ae-49b4-bdc4-d2af14029867_medium/serene-bedroom-morning-stockcake.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #f0f0f0;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- Who We Are (Detailed) --- */
+        .about-section {
+            background-color: var(--soft-beige);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .about-text h4 {
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-style: italic;
+            font-family: 'Georgia', serif;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Our Mission / Philosophy --- */
+        .mission-section {
+            text-align: center;
+        }
+
+        .mission-header {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .pillar-card {
+            padding: 40px 20px;
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Products Preview --- */
+        .products-section {
+            background-color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .product-info {
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .product-category {
+            font-size: 0.9rem;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- The Journal / Slow Living --- */
+        .journal-section {
+            background-color: #f8f8f8;
+        }
+
+        .journal-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .journal-text {
+            flex: 1;
+        }
+
+        .journal-image {
+            flex: 1;
+        }
+
+        .journal-image img {
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        /* --- Features / Tech --- */
+        .features-bar {
+            background-color: var(--primary-green);
+            color: #fff;
+            padding: 60px 0;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .feature-item p {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            color: #999;
+            margin-top: 20px;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            color: #999;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid, .journal-content, .footer-grid, .pillars-grid, .features-grid {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            .hero-content h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">Elysian Nest</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Who We Are</a></li>
+                    <li><a href="#philosophy">Our Philosophy</a></li>
+                    <li><a href="#collection">Collection</a></li>
+                    <li><a href="#journal">The Journal</a></li>
+                    <li><a href="#contact" class="btn" style="padding: 10px 20px;">Shop Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content container">
+            <h1>Harmony in Every Corner</h1>
+            <p>We believe luxury should not cost the earth. Discover furniture that bridges the gap between modern aesthetics and ethical craftsmanship.</p>
+            <a href="#collection" class="btn">Explore the Collection</a>
+        </div>
+    </section>
+
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://www.decorilla.com/online-decorating/wp-content/uploads/2024/12/Minimal-scandi-living-room-design-by-Decorilla-scaled.jpeg" alt="Minimalist Interior Design">
+                </div>
+                <div class="about-text">
+                    <h4>Who We Are</h4>
+                    <h2>More Than Just Furniture, <br>It's a Personal Sanctuary.</h2>
+                    <p>The name <strong>"Elysian"</strong> relates to a state of perfect happiness or paradise, while <strong>"Nest"</strong> evokes comfort, safety, and a personal sanctuary. This reflects our core promise: to turn every home into a peaceful retreat from the chaotic outside world.</p>
+                    <p>We recognized a problem in the industry: "Fast Furniture" contributes heavily to landfill waste, offering low-quality items that lack character. <strong>Elysian Nest</strong> was born to offer a solution — timeless, heirloom-quality pieces for the conscious curator.</p>
+                    <div class="signature">The Elysian Team</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding mission-section" id="philosophy">
+        <div class="container">
+            <div class="mission-header">
+                <h4>Our Mission</h4>
+                <h2>Three Pillars of Elysian Nest</h2>
+                <p>These three pillars form the foundation of every decision we make, from product design to supply chain management.</p>
+            </div>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <span class="icon">🌿</span>
+                    <h3>Sustainability</h3>
+                    <p>We believe luxury should not cost the earth. We use ethically sourced solid oak wood from certified forests and 100% organic linen fabrics, free from harmful dyes and chemicals. Our goal is zero-waste manufacturing.</p>
+                </div>
+                <div class="pillar-card">
+                    <span class="icon">🔨</span>
+                    <h3>Craftsmanship</h3>
+                    <p>Every piece in our collection is finished by hand by skilled artisans. This human touch ensures that each item has a distinct character and is built for longevity. We reject mass production.</p>
+                </div>
+                <div class="pillar-card">
+                    <span class="icon">⚪</span>
+                    <h3>Minimalism</h3>
+                    <p>Our design philosophy is inspired by the <strong>"Japandi"</strong> aesthetic. This style represents the intersection where Japanese rustic minimalism meets Scandinavian functionality, focusing on clean lines and bright spaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding products-section" id="collection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Curated Collection</h2>
+                <p>A glimpse into our debut product line tailored for the "Conscious Curator".</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-item">
+                    <img src="https://png.pngtree.com/png-vector/20250715/ourlarge/pngtree-minimalist-green-armchair-with-wooden-legs-png-image_16772644.webp" alt="The Zenith Chair">
+                    <div class="product-info">
+                        <span class="product-category">Furniture</span>
+                        <span class="product-name">The Zenith Chair</span>
+                        <p>Upholstered in signature sage green velvet with a solid oak frame. Designed for quiet moments.</p>
+                        <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <img src="http://morsale.com/cdn/shop/files/milkywhitefloorlamp.webp?v=1754093976" alt="Lumina Lamp">
+                    <div class="product-info">
+                        <span class="product-category">Lighting</span>
+                        <span class="product-name">Lumina Lamp</span>
+                        <p>Matte finish with a warm LED glow engineered to mimic the soothing quality of sunset light.</p>
+                        <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <img src="https://www.tslco.com.au/cdn/shop/files/moksha-handcrafted-terracotta-vase-158488.png?v=1754893336" alt="Terra Vase">
+                    <div class="product-info">
+                        <span class="product-category">Decor</span>
+                        <span class="product-name">Terra Vase</span>
+                        <p>Hand-thrown clay with a raw, unglazed finish. Bringing a touch of the natural earth indoors.</p>
+                        <a href="#" class="btn" style="padding: 10px 20px; font-size: 0.8rem;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding journal-section" id="journal">
+        <div class="container">
+            <div class="journal-content">
+                <div class="journal-text">
+                    <h4>The Journal</h4>
+                    <h2>Embracing Slow Living</h2>
+                    <p>At Elysian Nest, we don't just sell furniture; we promote a lifestyle. Our philosophy centers on "Slow Living" — inspiring you to create peaceful environments that promote mental clarity.</p>
+                    <p>Read our latest guides on mindfulness, organizing your space, and the psychology of color in our dedicated blog, <em>The Journal</em>.</p>
+                    <a href="#" class="btn">Read the Journal</a>
+                </div>
+                <div class="journal-image">
+                    <img src="https://images.squarespace-cdn.com/content/v1/64ee4177ca48c736627cf72e/3a5538cd-f0ea-4600-ac3a-fdd1674b6511/Whispr-WebsiteMock-Elyse-02.jpg" alt="Slow Living Lifestyle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-bar">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <h3>🔍 Zoom on Hover</h3>
+                <p>See the intricate weave of our organic fabrics.</p>
+            </div>
+            <div class="feature-item">
+                <h3>📱 Room Visualizer</h3>
+                <p>Use our AR tool to place items in your space.</p>
+            </div>
+            <div class="feature-item">
+                <h3>🌱 Eco-Shipping</h3>
+                <p>Carbon neutral delivery on all orders.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="color: #fff;">Elysian Nest</div>
+                    <p>"We don't just fill spaces with objects; we fill them with meaning, comfort, and peace."</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Furniture</a></li>
+                        <li><a href="#">Lighting</a></li>
+                        <li><a href="#">Decor</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Artisans</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram: @elysian.nest</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                        <li><a href="#">The Inner Circle</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Elysian Nest. All rights reserved. | elysiannest.co
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
